@@ -1,0 +1,78 @@
+/* 智联招聘自动打招呼 - Content Script 样式 */
+
+/* 高亮匹配的候选人卡片 */
+.zhaopin-auto-greeter-highlight {
+  outline: 3px solid #1a73e8 !important;
+  outline-offset: 2px;
+  transition: outline-color 0.3s ease;
+}
+
+.zhaopin-auto-greeter-highlight::after {
+  content: '✓ 已打招呼';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: #2e7d32;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  z-index: 1000;
+}
+
+/* 运行状态指示器 */
+.zhaopin-auto-greeter-indicator {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #1a73e8;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideIn 0.3s ease;
+}
+
+.zhaopin-auto-greeter-indicator.running {
+  background-color: #ef6c00;
+}
+
+.zhaopin-auto-greeter-indicator.done {
+  background-color: #2e7d32;
+}
+
+.zhaopin-auto-greeter-indicator .dot {
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(0.8);
+  }
+}
