@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智联招聘自动打招呼</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">智联招聘自动打招呼</h1>
+    
+    <div class="section">
+      <label class="label" for="keywords">关键词 (逗号分隔):</label>
+      <textarea id="keywords" class="input" placeholder="例如: React, Node.js, 3年经验, 本科" rows="3"></textarea>
+      <button id="saveBtn" class="btn btn-primary">保存关键词</button>
+    </div>
+
+    <div class="section">
+      <label class="label">打招呼间隔 (秒):</label>
+      <div class="interval-row">
+        <input type="number" id="intervalMin" class="input-small" value="3" min="1" max="30">
+        <span class="separator">-</span>
+        <input type="number" id="intervalMax" class="input-small" value="8" min="1" max="30">
+      </div>
+    </div>
+
+    <div class="section status-section">
+      <div class="status-row">
+        <span class="label">状态:</span>
+        <span id="status" class="status status-idle">待命中</span>
+      </div>
+      <div class="stats-row">
+        <span class="label">已打招呼:</span>
+        <span id="count" class="count">0</span>
+        <span class="unit">人</span>
+      </div>
+    </div>
+
+    <div class="section btn-group">
+      <button id="startBtn" class="btn btn-success">开始自动打招呼</button>
+      <button id="stopBtn" class="btn btn-danger" disabled>停止</button>
+    </div>
+
+    <div class="footer">
+      <span class="hint">请先在智联招聘招聘端打开候选人列表页面</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
